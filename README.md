@@ -1,28 +1,34 @@
 # 問題解決8ステップ 説明スライド
 
-仕事に効く考え方（本の紹介3回）と、問題解決8ステップ（8回）の説明用スライドです。1回5分です。事例と数値はすべて説明用の架空のものです。
+仕事に効く考え方（本の紹介）と、問題解決8ステップ（8回）の説明用スライドです。1回5分です。事例と数値はすべて説明用の架空のものです。
 
-## 使い方
+## まず読むもの
 
-1. このページ右上の **Code → Download ZIP** でダウンロードし、展開します。
-2. `index.html` をブラウザで開きます（全体ガイド）。本の紹介は `essential.html` → `issue.html` → `tps.html`、続いて `step1.html` 〜 `step8.html` です。
-3. `←` `→` キーでスライドを移動、`N` キーで読み上げ原稿を表示します。
+**[`eight-step-slides.pdf`](eight-step-slides.pdf)**（89ページ）に全部が入っています。しおり（目次）から各パートへ飛べます。
 
-## 中身
+| ページ | 内容 |
+|---|---|
+| 1〜16 | 仕事に効く3冊（エッセンシャル思考、イシューからはじめよ、トヨタ生産方式）と、トヨタの問題解決 |
+| 17〜22 | 問題解決8ステップ　全体ガイド |
+| 23〜89 | ステップ1〜8（スライドと読み上げ原稿） |
+
+## 発表に使うファイル
 
 | ファイル | 内容 |
 |---|---|
-| `index.html` | 全体ガイド |
-| `essential.html` | 第1部　エッセンシャル思考（何をやる？、12枚） |
-| `issue.html` | 第2部　イシューからはじめよ（何に答える？、11枚） |
-| `tps.html` | 第3部　トヨタ生産方式とトヨタの問題解決（どう解く？、12枚） |
+| `pptx/books-illustrated.pptx` | 本の紹介のPowerPoint（16枚、発表者ノートに読み上げ原稿） |
+| `index.html` | 8ステップの全体ガイド |
 | `step1.html` 〜 `step8.html` | 各ステップのスライド |
-| `pdf/` | 同じ内容のPDF（スライドと読み上げ原稿） |
-| `books-bento.html` | 以前の3冊紹介（13枚）。第1部〜第3部の作成元として残している |
-| `img/books/` | 本の紹介スライドの図解（Codexで生成、プロンプトは同じ名前の `.prompt.txt`） |
-| `pdf/books-bento.pdf` | 以前の3冊紹介スライドのPDF |
-| `pdf/essential.pdf` `pdf/issue.pdf` `pdf/tps.pdf` | 第1部〜第3部のPDF（スライドのみ） |
-| `pptx/books-illustrated.pptx` | 3冊の1枚絵を中心にしたPowerPoint版（16枚、各本の扉に表紙、各本の「仕事ではこう効く」と「取り戻せる時間」入り、発表者ノートに読み上げ原稿） |
-| `pptx/value-samples.pptx` | 「仕事にどう効くか」のサンプル（自己診断、本ごとの困りごと→変化、取り戻せる時間。事例と数字は架空。作るのは `tools/build_value_samples.js`。困りごと→変化と取り戻せる時間は `tools/value_slides.js` を本番と共有） |
-| `img/covers/` | 4冊の表紙画像（書影：版元ドットコム） |
-| `tools/` | 第1部〜第3部を作るスクリプト（`python3 tools/build_books.py`、PDFは `sh tools/print_pdf.sh essential issue tps`、PowerPoint版は `NODE_PATH=<pptxgenjsのnode_modules> node tools/build_pptx.js`） |
+| `essential.html` `issue.html` `tps.html` | 本の紹介のHTML版（3回、PowerPoint版より前に作ったもの） |
+
+HTMLはブラウザで開き、`←` `→` キーでスライドを移動、`N` キーで読み上げ原稿を表示します。
+
+## 作り直すとき
+
+| ファイル | 内容 |
+|---|---|
+| `tools/build_pptx.js` | PowerPoint版を作る（`NODE_PATH=<pptxgenjsのnode_modules> node tools/build_pptx.js`）。「仕事ではこう効く」と「取り戻せる時間」は `tools/value_slides.js` |
+| `tools/build_all_pdf.sh` | `eight-step-slides.pdf` を作る（LibreOffice、Google Chrome、uv が必要。`sh tools/build_all_pdf.sh`） |
+| `tools/build_books.py` | HTML版の本の紹介を作る（`python3 tools/build_books.py`）。作成元は `tools/source/books-bento.html` |
+| `tools/print_pdf.sh` | HTML版の本の紹介を1枚ずつPDFにする（`sh tools/print_pdf.sh essential issue tps`、出力は `pdf/`） |
+| `img/` | 図解（`img/books/`、Codexで生成、プロンプトは同じ名前の `.prompt.txt`）、表紙（`img/covers/`、書影：版元ドットコム）、ステップの挿絵 |

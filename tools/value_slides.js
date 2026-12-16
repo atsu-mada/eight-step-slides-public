@@ -91,7 +91,7 @@ function fillTimeWonBack(pres, s) {
     [{ text: "合計", options: { bold: true } }, { text: "18時間", options: { bold: true, align: "right" } }, { text: "9時間", options: { bold: true, align: "right" } }, ""],
   ].map((r, i) => i === 0 ? r : r.map((c, j) => typeof c === "string" ? { text: c, options: (j === 1 || j === 2) ? { align: "right" } : {} } : c));
   s.addTable(rows, { x: 0.5, y: 4.4, w: 8.5, colW: [2.9, 1.2, 1.2, 3.2], fontSize: 14, fontFace: FONT, color: COL.ink, rowH: 0.36,
-    border: { type: "solid", pt: 0.75, color: COL.line }, margin: [0, 8, 0, 8], valign: "middle" });
+    border: { type: "solid", pt: 0.75, color: COL.line }, margin: [0, 0.1, 0, 0.1], valign: "middle" });
   box(pres, s, 9.5, 1.6, 3.33, 5.2, COL.ink, 0.12);
   T(s, "1週間で戻る時間", { x: 9.8, y: 1.9, w: 2.8, h: 0.4, fontSize: 14, bold: true, color: COL.peach });
   T(s, [{ text: "9", options: { fontSize: 96, bold: true } }, { text: "時間", options: { fontSize: 28, bold: true } }],

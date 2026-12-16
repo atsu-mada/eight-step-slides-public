@@ -158,7 +158,7 @@ def closing(kicker, title, items, nxt):
 # ---- page shell -------------------------------------------------------------------------
 
 def _shell():
-    src = (ROOT / "books-bento.html").read_text(encoding="utf-8")
+    src = (ROOT / "tools" / "source" / "books-bento.html").read_text(encoding="utf-8")
     head = src[: src.index("<main>")]
     tail = src[src.index("</main>"):]
     return head, tail
