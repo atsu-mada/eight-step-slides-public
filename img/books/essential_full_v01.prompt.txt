@@ -1,0 +1,11 @@
+Use case: a one-page infographic that summarizes a whole business book, for a Japanese internal training slide (16:9). Style: clean flat infographic, pure white background, thick black outlines, bold black Japanese gothic lettering, accent colors deep navy blue (#1E2A8C), soft peach (#FAD4C0) and muted blue (#80A1C1), no gradients, no shadows, no photos, no people faces, no book cover, clear grid layout with generous margins, every label large enough to read on a projector. Any Japanese text must be exactly as quoted below, character by character; no other text, letters, numbers or logos may appear.
+
+Layout (top to bottom):
+- Top title, very large: 「エッセンシャル思考」 and right next to it, smaller: 「より少なく、しかしより良く」
+- A thin band under the title with two small pictures side by side: left, a dot with many short thin arrows in every direction, labeled 「全部やる」; right, a dot with one long thick navy arrow, labeled 「選んでやる」.
+- The main area: three tall columns connected by thick navy arrows from left to right. Each column has a colored header and simple icons beside each line.
+  Column 1, peach header 「1 見極める」, lines: 「大事なことは少ない」 (magnifying glass icon), 「迷ったら、やらない」 (balance scale icon), 「考える時間をとる」 (clock icon)
+  Column 2, muted blue header 「2 捨てる」, lines: 「断る」 (hand stop icon), 「やめる」 (stop sign icon), 「削る」 (scissors icon), 「線を引く」 (ruler line icon)
+  Column 3, navy header with white text 「3 しくみ化」, lines: 「余裕をもつ」 (cushion icon), 「詰まりを取る」 (unclogged pipe icon), 「小さく進める」 (small steps icon), 「習慣にする」 (loop arrow icon)
+- Bottom line, large: 「選ぶから、良くできる」
+Must not appear: any other words, English text, numbers other than 1 2 3 in the column headers.

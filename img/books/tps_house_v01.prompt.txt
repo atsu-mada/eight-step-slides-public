@@ -1,0 +1,9 @@
+Use case: an illustration for a Japanese internal training slide (16:9). Style: clean flat infographic, pure white background, thick black outlines, bold black Japanese gothic lettering, one accent color deep navy blue (#1E2A8C) plus soft peach (#FAD4C0) and muted blue (#80A1C1) fills, no gradients, no shadows, no photos, no people faces, generous margins, large readable text. Any Japanese text must be exactly as quoted below, character by character; no other text, letters, numbers or logos may appear.
+
+Content: The classic "house" diagram of a production system, drawn as a simple flat house.
+- Top title, large: 「トヨタ生産方式」
+- Triangular roof with the words: 「ムダをなくす」
+- Two tall pillars. Left pillar text (vertical or horizontal): 「ジャスト・イン・タイム」 with a small caption under it 「必要なものを、必要なときに、必要なだけ」. Right pillar text: 「自働化」 with a small caption 「異常があったら止める」.
+- Foundation slab across the bottom: 「標準作業と改善」
+- Bottom line outside the house: 「ムダを見て、流れをつくる」
+Must not appear: any other words, any car, any company logo, English text.

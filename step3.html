@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ステップ3 目標設定</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #000000; --secondary: #ffffff; --surface: #ffffff; --text: #111827; --text-muted: #4b5563;
+    --success: #16a34a; --warning: #d97706; --danger: #dc2626;
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-24: 24px; --fs-32: 32px;
+    --radius-card: 12px; --radius-pill: 999px;
+    --font: "Open Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    /* projected type: scales with the screen, never below the base scale */
+    --t-label: clamp(14px, 1.5vw, 24px);
+    --t-body: clamp(20px, 2.4vw, 40px);
+    --t-head: clamp(32px, 5vw, 88px);
+    --t-huge: clamp(48px, 9vw, 160px);
+    --bar-h: 64px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font-family: var(--font); font-size: var(--fs-16); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+  .slide { padding: var(--s6) clamp(16px, 5vw, 96px); border-bottom: 1px solid var(--primary); }
+  .js .slide { display: none; border-bottom: 0; min-height: calc(100vh - var(--bar-h)); flex-direction: column; justify-content: center; }
+  .js .slide.on { display: flex; }
+  .js body.notes-open .slide { min-height: calc(100vh - var(--bar-h) - 32vh); padding-top: var(--s4); padding-bottom: var(--s4); }
+
+  .k { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em; color: var(--text-muted); margin: 0 0 var(--s4); }
+  h1, h2 { font-size: var(--t-head); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 var(--s6); }
+  p { font-size: var(--t-body); margin: 0 0 var(--s4); }
+  .huge { font-size: var(--t-huge); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+  .muted { color: var(--text-muted); }
+  .small { font-size: var(--t-label); color: var(--text-muted); }
+  strong { font-weight: 800; }
+
+  .title { display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 4vw, 64px); align-items: end; }
+  .title .huge { font-size: clamp(120px, 28vw, 480px); line-height: .8; }
+  .title h1 { margin-bottom: var(--s4); }
+
+  /* three boxes: ideal / now / problem */
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s4); }
+  .box { border: 1px solid var(--primary); border-radius: var(--radius-card); padding: clamp(16px, 2.5vw, 40px); }
+  .box.fill { background: var(--primary); color: var(--secondary); }
+  .box .lab { font-size: var(--t-label); font-weight: 700; display: block; margin-bottom: var(--s3); }
+  .box .val { font-size: clamp(36px, 6.5vw, 120px); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; display: block; }
+  .box .val.s { font-size: clamp(22px, 3.4vw, 60px); line-height: 1.25; letter-spacing: -.01em; }
+  .box .unit { font-size: var(--t-label); display: block; margin-top: var(--s3); }
+
+  /* gap figure */
+  .gap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s4); }
+  .stage { height: clamp(180px, 38vh, 440px); display: flex; flex-direction: column; justify-content: flex-end; }
+  .bar { border: 1px solid var(--primary); border-radius: var(--radius-card) var(--radius-card) 0 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: var(--t-body); text-align: center; }
+  .bar.ideal { height: 100%; background: var(--primary); color: var(--secondary); }
+  .bar.now { height: 42%; }
+  .bar.diff { height: 58%; margin-bottom: auto; border-style: dashed; border-width: 2px; border-radius: var(--radius-card); }
+  .cap { border-top: 1px solid var(--primary); padding-top: var(--s2); font-size: var(--t-label); font-weight: 700; text-align: center; }
+
+  /* concept picture */
+  .pic { display: block; width: 100%; max-height: 46vh; object-fit: contain; background: #fdfdfd; border: 1px solid var(--primary); border-radius: var(--radius-card); }
+  .piccap { display: grid; gap: var(--s4); margin-top: var(--s3); font-size: var(--t-label); font-weight: 700; text-align: center; }
+  .piccap.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* NG / OK rows */
+  .rows { border-top: 1px solid var(--primary); }
+  .row { display: grid; grid-template-columns: clamp(92px, 11vw, 210px) 1fr auto; gap: var(--s5); align-items: baseline; padding: clamp(12px, 2vh, 28px) 0; border-bottom: 1px solid var(--primary); }
+  .row .mark { font-family: var(--mono); font-weight: 600; font-size: clamp(16px, 1.9vw, 32px); white-space: nowrap; }
+  .row .mark.ng { color: var(--danger); }
+  .row .mark.ok { color: var(--success); }
+  .row .txt { font-size: var(--t-body); font-weight: 700; }
+  .row .why { font-size: var(--t-label); color: var(--text-muted); }
+
+  /* 8-step grid (overview) */
+  .eight { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .eight .box { padding: clamp(12px, 1.6vw, 28px); }
+  .eight .n { font-size: clamp(32px, 4.5vw, 80px); font-weight: 800; line-height: 1; display: block; }
+  .eight .t { font-size: clamp(14px, 1.7vw, 28px); font-weight: 700; display: block; margin-top: var(--s2); line-height: 1.35; }
+  .phases { display: grid; grid-template-columns: 5fr 1fr 1fr 1fr; gap: var(--s1); margin-bottom: var(--s4); }
+  .phases div { border: 1px solid var(--primary); border-radius: var(--radius-pill); padding: var(--s2) var(--s4); font-size: var(--t-label); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phases div:first-child { background: var(--primary); color: var(--secondary); }
+
+  .fillin { font-size: var(--t-body); font-weight: 700; line-height: 2.2; }
+  .blank { display: inline-block; min-width: 5em; border-bottom: 3px solid var(--primary); margin: 0 .2em; text-align: center; font-weight: 400; color: var(--text-muted); font-size: var(--t-label); }
+
+  /* speaker script */
+  .script { border-top: 1px solid var(--primary); margin-top: var(--s5); padding-top: var(--s4); }
+  .script h3 { font-family: var(--mono); font-size: var(--fs-12); letter-spacing: .1em; font-weight: 600; margin: 0 0 var(--s2); color: var(--text-muted); }
+  .script p { font-size: var(--fs-16); line-height: 1.9; margin: 0 0 var(--s2); max-width: 46em; }
+  .js .slide .script { display: none; }
+  #notes { display: none; }
+  .js body.notes-open #notes { display: block; position: fixed; left: 0; right: 0; bottom: var(--bar-h); height: 32vh; overflow-y: auto; background: var(--secondary); border-top: 1px solid var(--primary); padding: var(--s4) clamp(16px, 5vw, 96px); }
+  #notes .script { border: 0; margin: 0; padding: 0; }
+  #notes .script p { font-size: var(--fs-20); }
+
+  /* control bar */
+  .bar-ctl { display: none; }
+  .js .bar-ctl { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h); align-items: center; gap: var(--s2); padding: 0 var(--s4); background: var(--secondary); border-top: 1px solid var(--primary); }
+  .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--s4); border: 1px solid var(--primary); border-radius: var(--radius-pill); background: var(--secondary); color: var(--primary); font: 600 var(--fs-14)/1 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .pill:hover { background: var(--primary); color: var(--secondary); }
+  .pill:active { transform: translateY(1px); }
+  .pill:disabled { border-style: dashed; color: var(--text-muted); cursor: not-allowed; background: var(--secondary); }
+  .pill.filled, .pill[aria-pressed="true"] { background: var(--primary); color: var(--secondary); }
+  .pill.filled:hover { background: var(--secondary); color: var(--primary); }
+  .count, .clock { font-family: var(--mono); font-size: var(--fs-14); min-width: 4.5em; text-align: center; }
+  .clock.over { color: var(--danger); font-weight: 600; }
+  .spacer { flex: 1; }
+  .hint { font-size: var(--fs-12); color: var(--text-muted); }
+
+  @media (max-width: 760px) {
+    .trio, .gap { gap: var(--s2); }
+    .eight { grid-template-columns: repeat(2, 1fr); }
+    .title { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 92px 1fr; }
+    .row .why { grid-column: 2; }
+    .hint, .bar-ctl .opt { display: none; }
+  }
+  @page { size: A4 landscape; margin: 12mm; }
+  @media print {
+    .bar-ctl, #notes { display: none !important; }
+    :root { --t-label: 12px; --t-body: 18px; --t-head: 30px; --t-huge: 64px; }
+    .slide { padding: 0; }
+    h1, h2 { margin-bottom: 16px; }
+    .stage { height: 50mm; }
+    .pic { max-height: 82mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .title .huge { font-size: 150px; }
+    .box { padding: 16px; }
+    .box .val { font-size: 44px; }
+    .box .val.s { font-size: 24px; }
+    .eight .n { font-size: 32px; }
+    .eight .t { font-size: 14px; }
+    .row { padding: 8px 0; grid-template-columns: 110px 1fr auto; }
+    .row .why { grid-column: auto; }
+    .eight { grid-template-columns: repeat(4, 1fr); }
+    .title { grid-template-columns: auto 1fr; }
+    .row .mark { font-size: 14px; }
+    .fillin { line-height: 2; }
+    .script { margin-top: 14px; padding-top: 10px; }
+    .script p { font-size: 12px; line-height: 1.7; max-width: none; margin-bottom: 4px; }
+    .js .slide { display: block !important; min-height: 0; break-after: page; border-bottom: 0; }
+    .js .slide .script { display: block; }
+    .box.fill, .bar.ideal, .phases div:first-child { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+<section class="slide" aria-labelledby="s1">
+<div class="title"><div class="huge" aria-hidden="true">3</div><div><p class="k">STEP 3 / 8</p><h1 id="s1">目標設定</h1><p class="muted">何を、いつまでに、どこまで。</p></div></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>8ステップの3つ目は、「目標設定」です。</p><p>前回、調べ直しの時間は、「前回を知らない人が、判定の理由を探す時間」に集まっていると分かりました。今日は、いつまでに、どこまで良くするかを決めます。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s2">
+<p class="k">今日の一言</p><h2 id="s2">目標は、<br>届く段に旗を立てる。</h2><img class="pic" src="img/step3_target.jpg" alt="階段の一番下に人が立ち、真ん中の段に黒い旗、一番上の段に点線の旗がある絵"><div class="piccap"><span>一番上の点線の旗が、あるべき姿。まず届く段に、数字と期限を書いた旗を立てる。</span></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>今日の一言は、「目標は、届く段に旗を立てる」です。</p><p>絵の一番上にある点線の旗が、ステップ1で決めたあるべき姿です。いきなりそこを目指すと遠すぎて、何から手をつければよいか分からなくなります。</p><p>そこで、まず届く段に旗を立てます。その旗に、数字と期限を書く。これが目標です。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s2b">
+<p class="k">目標の形</p><h2 id="s2b">3つがそろうと、<br>判定できる。</h2>  <div class="trio"><div class="box"><span class="lab">何を</span><span class="val s">狙う場所の指標</span><span class="unit">ステップ2で絞った場所</span></div><div class="box"><span class="lab">いつまでに</span><span class="val s">期限</span><span class="unit">日付や次の節目</span></div><div class="box"><span class="lab">どこまで</span><span class="val s">数字</span><span class="unit">達成したか判定できる</span></div></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>目標には3つの要素を入れます。何を、いつまでに、どこまで、です。</p><p>この3つがそろっていると、あとで「達成できた」「できなかった」を、誰が見ても同じように判定できます。1つでも欠けると、判定はできません。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s3">
+<p class="k">身近な例</p><h2 id="s3">家を出るまでの「+10分」</h2>  <div class="trio"><div class="box"><span class="lab">何を</span><span class="val s">家を出るまでの時間</span><span class="unit"></span></div><div class="box"><span class="lab">いつまでに</span><span class="val s">2週間後</span><span class="unit"></span></div><div class="box"><span class="lab">どこまで</span><span class="val s">10分短く</span><span class="unit"></span></div></div><p style="margin-top:var(--s5)">達成しても電車の5分は残る。<strong>今回の目標</strong>と<strong>あるべき姿</strong>は、同じでなくてよい。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>通勤の例です。目標は、「家を出るまでの時間を、2週間後までに、10分短くする」です。</p><p>これを達成しても、電車の5分の遅れは残ります。それで構いません。今回の目標と、あるべき姿は、同じでなくてよいのです。残りは、次の問題として扱います。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s4">
+<p class="k">仕事の例 ①</p><h2 id="s4">再発した誤判定の、調べ直し</h2>  <div class="trio"><div class="box"><span class="lab">何を</span><span class="val s">調べ直しの時間</span><span class="unit">原因が分かるまで・ステップ2と同じ測り方</span></div><div class="box"><span class="lab">いつまでに</span><span class="val s">3か月後</span><span class="unit">次の節目に合わせる</span></div><div class="box fill"><span class="lab">どこまで</span><span class="val s">24時間 → 12時間</span><span class="unit">前回を知らない人が調べたときの平均</span></div></div>
+  <p class="small" style="margin-top:var(--s4)">説明用の架空の例です。数値は仮の値です。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>仕事の例です。数字は仮の値です。</p><p>何を。再発した誤判定の、調べ直しの時間を。いつまでに。3か月後までに。どこまで。前回を知らない人が調べたときの平均24時間を、12時間に。</p><p>狙う場所は判定の理由を探す時間ですが、目標は調べ直しの時間全体で書きます。ステップ1の問題が、調べ直しの時間だったからです。</p><p>測り方は、ステップ2と同じにしておきます。測り方が変わると、良くなったのかどうかを比べられないからです。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s4b">
+<p class="k">仕事の例 ②</p><h2 id="s4b">「12時間」の根拠</h2>  <div class="trio"><div class="box"><span class="lab">いま</span><span class="val s">24時間</span><span class="unit">前回を知らない人</span></div><div class="box fill"><span class="lab">今回の目標</span><span class="val s">12時間</span><span class="unit">3か月で届く段</span></div><div class="box"><span class="lab">比べる相手</span><span class="val s">4時間</span><span class="unit">前回を担当した人なら</span></div></div><p style="margin-top:var(--s5)">一番大きい<strong>判定の理由を探す13時間</strong>を大きく減らせれば、届く見込みがある。</p>
+  <p class="small" style="margin-top:var(--s4)">説明用の架空の例です。数値は仮の値です。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>12時間という数字は、勘で決めたのではありません。</p><p>前回を担当した人なら、平均4時間で原因に届いています。同じ職場で、すでに出ている数字です。あるべき姿の「その日のうち」は、届かない数字ではありません。</p><p>ただ、いきなりは遠い。そこで、3か月で届く段として、12時間にしました。内訳で一番大きい、判定の理由を探す13時間を大きく減らせれば、届く見込みがあります。</p><p>根拠を持っておくと、届かなかったときに、どの見込みが外れたのかを振り返れます。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s4c">
+<p class="k">書けたら確かめる</p><h2 id="s4c">目標の1文を、<br>4つの点で確かめる。</h2>  <div class="rows"><div class="row"><span class="mark">確認 1</span><span class="txt">数字と期限が入っている</span><span class="why"></span></div><div class="row"><span class="mark">確認 2</span><span class="txt">達成したかを、誰が見ても判定できる</span><span class="why"></span></div><div class="row"><span class="mark">確認 3</span><span class="txt">測り方が、現状把握のときと同じ</span><span class="why"></span></div><div class="row"><span class="mark">確認 4</span><span class="txt">やること（対策）が入っていない</span><span class="why"></span></div></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>目標の1文を書けたら、4つの点で確かめます。</p><p>数字と期限が入っているか。達成したかを、誰が見ても判定できるか。測り方が、現状把握のときと同じか。そして、やること、つまり対策が入っていないか。</p><p>4つ目は特に間違えやすいので、次のスライドで例を見ます。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s5">
+<p class="k">よくある間違い</p><h2 id="s5">数字のない目標、<br>根拠のない目標、対策を書いた目標</h2>  <div class="rows"><div class="row"><span class="mark ng">NG</span><span class="txt">調べ直しを、できるだけ速くする</span><span class="why">数字も期限もない</span></div><div class="row"><span class="mark ng">NG</span><span class="txt">来月までに、1時間にする</span><span class="why">根拠がなく、届かない</span></div><div class="row"><span class="mark ng">NG</span><span class="txt">直したときの理由を、書き残すようにする</span><span class="why">これは対策</span></div><div class="row"><span class="mark ok">OK</span><span class="txt">3か月後までに、平均24時間を12時間にする</span><span class="why">判定できる・根拠がある</span></div></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>よくある間違いを3つ紹介します。</p><p>「できるだけ速くする」。数字も期限もないので、達成したかどうかを判定できません。</p><p>「来月までに1時間にする」。数字はありますが、根拠がありません。届かない目標は、すぐに誰も見なくなります。</p><p>「理由を書き残すようにする」。これは目標ではなく対策です。やることは、ステップ5で、原因を確かめてから決めます。</p><p>正しいのは4つ目です。「3か月後までに、平均24時間を12時間にする」。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s6">
+<p class="k">自分の仕事なら？</p><h2 id="s6">自分の仕事で、<br>考えてみる。</h2><p class="fillin"><span class="blank">どの場面</span>の<span class="blank">何</span>を、<br><span class="blank">いつ</span>までに、<span class="blank">数字</span>にする。<br>その数字の根拠は<span class="blank">何</span>。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>自分の仕事に置きかえてみてください。</p><p>どの場面の、何を、いつまでに、いくつにするか。この形で1文です。そして、その数字の根拠を1つ言えるか。</p><p>期限は、次の節目の日付に合わせると決めやすくなります。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s7">
+<p class="k">まとめと次回</p><h2 id="s7">何を、いつまでに、どこまで。</h2><p>届く段に、根拠のある数字を置く。</p><p class="muted" style="margin-top:var(--s6)">次回 ― ステップ4　要因解析<br>判定の理由を探すのに、なぜ時間がかかるのか。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>まとめです。何を、いつまでに、どこまで。届く段に、根拠のある数字を置く。</p><p>次回はステップ4、要因解析です。判定の理由を探すのに、なぜこれほど時間がかかるのかを調べます。</p></div>
+</section>
+</main>
+<div id="notes" aria-live="polite"></div>
+<div class="bar-ctl" role="toolbar" aria-label="スライド操作">
+  <button type="button" class="pill" id="prev" aria-label="前のスライド">←</button>
+  <span class="count" id="count" role="status"></span>
+  <button type="button" class="pill filled" id="next" aria-label="次のスライド">→</button>
+  <button type="button" class="pill" id="toggle" aria-pressed="false">原稿</button>
+  <button type="button" class="pill count clock" id="clock" aria-label="経過時間。押すと0に戻す">0:00</button>
+  <span class="hint">← → で移動 ／ N で原稿</span>
+  <span class="spacer"></span>
+  <button type="button" class="pill opt" id="print">原稿つきで印刷</button>
+  <a class="pill opt" href="step2.html">← ステップ2</a><a class="pill opt" href="index.html">全体ガイド</a><a class="pill opt" href="step4.html">ステップ4 →</a>
+</div>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var notes = document.getElementById('notes'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var toggle = document.getElementById('toggle'), clock = document.getElementById('clock');
+  var i = 0, started = 0, LIMIT = 300;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    var sc = slides[i].querySelector('.script');
+    notes.innerHTML = sc ? sc.outerHTML : '';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  function go(d) { if (!started && d > 0) started = Date.now(); show(i + d); }
+  function setNotes(on) { document.body.classList.toggle('notes-open', on); toggle.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  toggle.addEventListener('click', function () { setNotes(!document.body.classList.contains('notes-open')); });
+  clock.addEventListener('click', function () { started = 0; tick(); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var b = e.target.closest && e.target.closest('button, a');
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !b)) { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'n' || e.key === 'N') { setNotes(!document.body.classList.contains('notes-open')); }
+  });
+  function tick() {
+    var s = started ? Math.floor((Date.now() - started) / 1000) : 0;
+    clock.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    clock.classList.toggle('over', s > LIMIT);
+  }
+  window.addEventListener('hashchange', function () { var n = (parseInt(location.hash.slice(1), 10) || 1) - 1; if (n !== i) show(n); });
+  setInterval(tick, 1000); tick();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

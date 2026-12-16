@@ -1,0 +1,9 @@
+Use case: a one-page infographic that summarizes a whole business book, for a Japanese internal training slide (16:9). Style: clean flat infographic, pure white background, thick black outlines, bold black Japanese gothic lettering, accent colors deep navy blue (#1E2A8C), soft peach (#FAD4C0) and muted blue (#80A1C1), no gradients, no shadows, no photos, no people faces, no book cover, clear grid layout with generous margins, every label large enough to read on a projector. Any Japanese text must be exactly as quoted below, character by character; no other text, letters, numbers or logos may appear.
+
+Layout:
+- Top title, very large: 「イシューからはじめよ」
+- Left third: a 2x2 matrix. Vertical axis label 「解の質」, horizontal axis label 「イシュー度」. The top-right cell is filled navy with white text 「価値のある仕事」. In the top-left area a grey dashed upward arrow labeled 「犬の道」. A thick navy arrow runs along the bottom to the right and then up into the top-right cell, labeled 「まず問いを選ぶ」.
+- Middle third: a header 「良いイシューの3条件」 and three stacked rounded boxes with check marks: 「答えで、動きが変わる」, 「深い仮説がある」, 「答えを出せる」
+- Right third: a header 「進め方」 and five stacked boxes linked by down arrows: 「イシューを見極める」, 「分解する」, 「ストーリーを組む」, 「絵コンテにする」, 「メッセージを磨く」. The first box is navy with white text; the 「絵コンテにする」 box is peach.
+- Bottom line across the page, large: 「解く前に、問いを選ぶ」
+Must not appear: any other words, English text, numbers.

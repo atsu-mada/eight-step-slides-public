@@ -1,0 +1,14 @@
+Use case: an illustration for a Japanese internal training slide (16:9). Style: clean flat infographic, pure white background, thick black outlines, bold black Japanese gothic lettering, one accent color deep navy blue (#1E2A8C) plus soft peach (#FAD4C0) and muted blue (#80A1C1) fills, no gradients, no shadows, no photos, no people faces, generous margins, large readable text. Any Japanese text must be exactly as quoted below, character by character; no other text, letters, numbers or logos may appear.
+
+Content: Seven kinds of waste, shown as a grid of seven simple flat icons, each icon in a rounded square card with its label under it.
+- Top title, large: 「7つのムダ」
+- Cards in order (4 in the first row, 3 in the second row):
+  1 「つくりすぎ」 icon: a tall pile of documents
+  2 「手待ち」 icon: an hourglass
+  3 「運搬」 icon: a box moving with arrows between two desks
+  4 「加工そのもの」 icon: a document with too many stamps
+  5 「在庫」 icon: a shelf full of unopened boxes
+  6 「動作」 icon: a winding path of footprints
+  7 「不良をつくる」 icon: a paper with a red X
+- Bottom line: 「仕事の中にも、7つのムダ」
+Must not appear: any numbers other than the 7 in the title, any other words, English text.

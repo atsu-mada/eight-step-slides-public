@@ -1,0 +1,9 @@
+Use case: an illustration for a Japanese internal training slide (16:9). Style: clean flat infographic, pure white background, thick black outlines, bold black Japanese gothic lettering, one accent color deep navy blue (#1E2A8C) plus soft peach (#FAD4C0) and muted blue (#80A1C1) fills, no gradients, no shadows, no photos, no people faces, generous margins, large readable text. Any Japanese text must be exactly as quoted below, character by character; no other text, letters, numbers or logos may appear.
+
+Content: A one-page summary of the idea "do less, but better".
+- Top title, large: 「エッセンシャル思考」
+- Left panel labeled 「全部やる」: one dot with about ten short thin arrows pointing in every direction, each arrow short (little progress everywhere).
+- Right panel labeled 「選んでやる」: one dot with a single long thick navy arrow going far to the right (big progress in one direction).
+- Under the panels, a row of three rounded boxes connected by arrows, left to right: 「見極める」 → 「捨てる」 → 「しくみ化」
+- Bottom line, large: 「より少なく、しかしより良く」
+Must not appear: any other words, English text, book cover, author portrait.

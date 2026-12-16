@@ -1,0 +1,10 @@
+Use case: an illustration for a Japanese internal training slide (16:9). Style: clean flat infographic, pure white background, thick black outlines, bold black Japanese gothic lettering, one accent color deep navy blue (#1E2A8C) plus soft peach (#FAD4C0) and muted blue (#80A1C1) fills, no gradients, no shadows, no photos, no people faces, generous margins, large readable text. Any Japanese text must be exactly as quoted below, character by character; no other text, letters, numbers or logos may appear.
+
+Content: A left-to-right flow of three questions leading to a staircase of eight steps.
+- Top title, large: 「手を動かす前に、3つの問い」
+- Three large rounded cards in a row, connected by thick arrows:
+  card 1 (peach fill): 「何をやる？」 with a small funnel icon, caption 「エッセンシャル思考」
+  card 2 (muted blue fill): 「何に答える？」 with a small question-mark-in-target icon, caption 「イシューからはじめよ」
+  card 3 (white with black border): 「どう解く？」 with a small gear icon, caption 「トヨタ生産方式」
+- After card 3, an arrow to a small staircase of eight steps labeled 「8ステップ」.
+Must not appear: any other words, numbers on the stairs, English text.

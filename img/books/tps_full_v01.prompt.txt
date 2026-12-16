@@ -1,0 +1,9 @@
+Use case: a one-page infographic that summarizes a whole business book, for a Japanese internal training slide (16:9). Style: clean flat infographic, pure white background, thick black outlines, bold black Japanese gothic lettering, accent colors deep navy blue (#1E2A8C), soft peach (#FAD4C0) and muted blue (#80A1C1), no gradients, no shadows, no photos, no people faces, no book cover, clear grid layout with generous margins, every label large enough to read on a projector. Any Japanese text must be exactly as quoted below, character by character; no other text, letters, numbers or logos may appear.
+
+Layout:
+- Top title, very large: 「トヨタ生産方式」
+- Left half: a simple flat house diagram. Peach triangular roof with 「ムダをなくす」. Two pillars: left peach pillar 「ジャスト・イン・タイム」 with small caption 「必要なものを、必要なだけ」; right muted blue pillar 「自働化」 with small caption 「異常で止める」. A muted blue foundation slab 「標準作業と改善」.
+- Right half, upper part: header 「7つのムダ」 and seven small rounded chips in two rows, each with a tiny icon: 「つくりすぎ」 (pile of papers), 「手待ち」 (hourglass), 「運搬」 (box with arrow), 「加工そのもの」 (too many stamps), 「在庫」 (shelf of boxes), 「動作」 (footprints), 「不良をつくる」 (red X).
+- Right half, lower part: header 「なぜを5回」 and a horizontal chain of five small boxes each saying 「なぜ？」 joined by arrows, ending in a navy box with white text 「真の原因」.
+- Bottom line across the page, large: 「ムダを見て、流れをつくる」
+Must not appear: any other words, English text, numbers other than the 7 and 5 in the two headers, any car or logo.

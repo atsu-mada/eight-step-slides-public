@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ステップ7 効果確認</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #000000; --secondary: #ffffff; --surface: #ffffff; --text: #111827; --text-muted: #4b5563;
+    --success: #16a34a; --warning: #d97706; --danger: #dc2626;
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-24: 24px; --fs-32: 32px;
+    --radius-card: 12px; --radius-pill: 999px;
+    --font: "Open Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    /* projected type: scales with the screen, never below the base scale */
+    --t-label: clamp(14px, 1.5vw, 24px);
+    --t-body: clamp(20px, 2.4vw, 40px);
+    --t-head: clamp(32px, 5vw, 88px);
+    --t-huge: clamp(48px, 9vw, 160px);
+    --bar-h: 64px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font-family: var(--font); font-size: var(--fs-16); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+  .slide { padding: var(--s6) clamp(16px, 5vw, 96px); border-bottom: 1px solid var(--primary); }
+  .js .slide { display: none; border-bottom: 0; min-height: calc(100vh - var(--bar-h)); flex-direction: column; justify-content: center; }
+  .js .slide.on { display: flex; }
+  .js body.notes-open .slide { min-height: calc(100vh - var(--bar-h) - 32vh); padding-top: var(--s4); padding-bottom: var(--s4); }
+
+  .k { font-family: var(--mono); font-size: var(--t-label); letter-spacing: .1em; color: var(--text-muted); margin: 0 0 var(--s4); }
+  h1, h2 { font-size: var(--t-head); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 var(--s6); }
+  p { font-size: var(--t-body); margin: 0 0 var(--s4); }
+  .huge { font-size: var(--t-huge); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+  .muted { color: var(--text-muted); }
+  .small { font-size: var(--t-label); color: var(--text-muted); }
+  strong { font-weight: 800; }
+
+  .title { display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 4vw, 64px); align-items: end; }
+  .title .huge { font-size: clamp(120px, 28vw, 480px); line-height: .8; }
+  .title h1 { margin-bottom: var(--s4); }
+
+  /* three boxes: ideal / now / problem */
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s4); }
+  .box { border: 1px solid var(--primary); border-radius: var(--radius-card); padding: clamp(16px, 2.5vw, 40px); }
+  .box.fill { background: var(--primary); color: var(--secondary); }
+  .box .lab { font-size: var(--t-label); font-weight: 700; display: block; margin-bottom: var(--s3); }
+  .box .val { font-size: clamp(36px, 6.5vw, 120px); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; display: block; }
+  .box .val.s { font-size: clamp(22px, 3.4vw, 60px); line-height: 1.25; letter-spacing: -.01em; }
+  .box .unit { font-size: var(--t-label); display: block; margin-top: var(--s3); }
+
+  /* gap figure */
+  .gap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s4); }
+  .stage { height: clamp(180px, 38vh, 440px); display: flex; flex-direction: column; justify-content: flex-end; }
+  .bar { border: 1px solid var(--primary); border-radius: var(--radius-card) var(--radius-card) 0 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: var(--t-body); text-align: center; }
+  .bar.ideal { height: 100%; background: var(--primary); color: var(--secondary); }
+  .bar.now { height: 42%; }
+  .bar.diff { height: 58%; margin-bottom: auto; border-style: dashed; border-width: 2px; border-radius: var(--radius-card); }
+  .cap { border-top: 1px solid var(--primary); padding-top: var(--s2); font-size: var(--t-label); font-weight: 700; text-align: center; }
+
+  /* concept picture */
+  .pic { display: block; width: 100%; max-height: 46vh; object-fit: contain; background: #fdfdfd; border: 1px solid var(--primary); border-radius: var(--radius-card); }
+  .piccap { display: grid; gap: var(--s4); margin-top: var(--s3); font-size: var(--t-label); font-weight: 700; text-align: center; }
+  .piccap.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* NG / OK rows */
+  .rows { border-top: 1px solid var(--primary); }
+  .row { display: grid; grid-template-columns: clamp(92px, 11vw, 210px) 1fr auto; gap: var(--s5); align-items: baseline; padding: clamp(12px, 2vh, 28px) 0; border-bottom: 1px solid var(--primary); }
+  .row .mark { font-family: var(--mono); font-weight: 600; font-size: clamp(16px, 1.9vw, 32px); white-space: nowrap; }
+  .row .mark.ng { color: var(--danger); }
+  .row .mark.ok { color: var(--success); }
+  .row .txt { font-size: var(--t-body); font-weight: 700; }
+  .row .why { font-size: var(--t-label); color: var(--text-muted); }
+
+  /* 8-step grid (overview) */
+  .eight { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .eight .box { padding: clamp(12px, 1.6vw, 28px); }
+  .eight .n { font-size: clamp(32px, 4.5vw, 80px); font-weight: 800; line-height: 1; display: block; }
+  .eight .t { font-size: clamp(14px, 1.7vw, 28px); font-weight: 700; display: block; margin-top: var(--s2); line-height: 1.35; }
+  .phases { display: grid; grid-template-columns: 5fr 1fr 1fr 1fr; gap: var(--s1); margin-bottom: var(--s4); }
+  .phases div { border: 1px solid var(--primary); border-radius: var(--radius-pill); padding: var(--s2) var(--s4); font-size: var(--t-label); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phases div:first-child { background: var(--primary); color: var(--secondary); }
+
+  .fillin { font-size: var(--t-body); font-weight: 700; line-height: 2.2; }
+  .blank { display: inline-block; min-width: 5em; border-bottom: 3px solid var(--primary); margin: 0 .2em; text-align: center; font-weight: 400; color: var(--text-muted); font-size: var(--t-label); }
+
+  /* speaker script */
+  .script { border-top: 1px solid var(--primary); margin-top: var(--s5); padding-top: var(--s4); }
+  .script h3 { font-family: var(--mono); font-size: var(--fs-12); letter-spacing: .1em; font-weight: 600; margin: 0 0 var(--s2); color: var(--text-muted); }
+  .script p { font-size: var(--fs-16); line-height: 1.9; margin: 0 0 var(--s2); max-width: 46em; }
+  .js .slide .script { display: none; }
+  #notes { display: none; }
+  .js body.notes-open #notes { display: block; position: fixed; left: 0; right: 0; bottom: var(--bar-h); height: 32vh; overflow-y: auto; background: var(--secondary); border-top: 1px solid var(--primary); padding: var(--s4) clamp(16px, 5vw, 96px); }
+  #notes .script { border: 0; margin: 0; padding: 0; }
+  #notes .script p { font-size: var(--fs-20); }
+
+  /* control bar */
+  .bar-ctl { display: none; }
+  .js .bar-ctl { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h); align-items: center; gap: var(--s2); padding: 0 var(--s4); background: var(--secondary); border-top: 1px solid var(--primary); }
+  .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--s4); border: 1px solid var(--primary); border-radius: var(--radius-pill); background: var(--secondary); color: var(--primary); font: 600 var(--fs-14)/1 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .pill:hover { background: var(--primary); color: var(--secondary); }
+  .pill:active { transform: translateY(1px); }
+  .pill:disabled { border-style: dashed; color: var(--text-muted); cursor: not-allowed; background: var(--secondary); }
+  .pill.filled, .pill[aria-pressed="true"] { background: var(--primary); color: var(--secondary); }
+  .pill.filled:hover { background: var(--secondary); color: var(--primary); }
+  .count, .clock { font-family: var(--mono); font-size: var(--fs-14); min-width: 4.5em; text-align: center; }
+  .clock.over { color: var(--danger); font-weight: 600; }
+  .spacer { flex: 1; }
+  .hint { font-size: var(--fs-12); color: var(--text-muted); }
+
+  @media (max-width: 760px) {
+    .trio, .gap { gap: var(--s2); }
+    .eight { grid-template-columns: repeat(2, 1fr); }
+    .title { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 92px 1fr; }
+    .row .why { grid-column: 2; }
+    .hint, .bar-ctl .opt { display: none; }
+  }
+  @page { size: A4 landscape; margin: 12mm; }
+  @media print {
+    .bar-ctl, #notes { display: none !important; }
+    :root { --t-label: 12px; --t-body: 18px; --t-head: 30px; --t-huge: 64px; }
+    .slide { padding: 0; }
+    h1, h2 { margin-bottom: 16px; }
+    .stage { height: 50mm; }
+    .pic { max-height: 82mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .title .huge { font-size: 150px; }
+    .box { padding: 16px; }
+    .box .val { font-size: 44px; }
+    .box .val.s { font-size: 24px; }
+    .eight .n { font-size: 32px; }
+    .eight .t { font-size: 14px; }
+    .row { padding: 8px 0; grid-template-columns: 110px 1fr auto; }
+    .row .why { grid-column: auto; }
+    .eight { grid-template-columns: repeat(4, 1fr); }
+    .title { grid-template-columns: auto 1fr; }
+    .row .mark { font-size: 14px; }
+    .fillin { line-height: 2; }
+    .script { margin-top: 14px; padding-top: 10px; }
+    .script p { font-size: 12px; line-height: 1.7; max-width: none; margin-bottom: 4px; }
+    .js .slide { display: block !important; min-height: 0; break-after: page; border-bottom: 0; }
+    .js .slide .script { display: block; }
+    .box.fill, .bar.ideal, .phases div:first-child { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+<section class="slide" aria-labelledby="s1">
+<div class="title"><div class="huge" aria-hidden="true">7</div><div><p class="k">STEP 7 / 8</p><h1 id="s1">効果確認</h1><p class="muted">目標に届いたか。別の負担が増えていないか。</p></div></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>8ステップの7つ目は、「効果確認」です。</p><p>対策を実行しました。今日は、それが本当に効いたのかを確かめます。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s2">
+<p class="k">今日の一言</p><h2 id="s2">「やった」と<br>「良くなった」は、別。</h2>  <div class="trio"><div class="box"><span class="lab">目標に届いたか</span><span class="val s">結果</span><span class="unit">同じ測り方で前後を比べる</span></div><div class="box"><span class="lab">副作用はないか</span><span class="val s">別の負担</span><span class="unit">増えていないか</span></div><div class="box"><span class="lab">進め方は</span><span class="val s">振り返り</span><span class="unit">次に生かすこと</span></div></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>今日の一言は、「やった、と、良くなった、は別」です。</p><p>確認することは3つです。目標に届いたか。別の負担が増えていないか。そして、進め方はどうだったか。</p><p>決まりを作っただけなら、まだステップ6です。結果を確かめて、初めてステップ7になります。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s3">
+<p class="k">身近な例</p><h2 id="s3">2週間後の朝</h2>  <div class="trio"><div class="box"><span class="lab">目標</span><span class="val">10分短く</span><span class="unit">家を出るまで</span></div><div class="box"><span class="lab">結果</span><span class="val">10分短い</span><span class="unit">2週間の平均</span></div><div class="box fill"><span class="lab">到着</span><span class="val">8:35</span><span class="unit">8:30まで、あと5分</span></div></div><p style="margin-top:var(--s5)">目標は達成。残りの<strong>5分</strong>は、次の問題になる。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>通勤の例です。2週間たちました。</p><p>目標は、家を出るまでの時間を10分短くすること。結果は、2週間の平均で10分短くなりました。目標は達成です。</p><p>会社に着くのは8時35分になりました。あるべき姿の8時30分まで、あと5分。これは電車の遅れの分で、次の問題として扱います。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s4">
+<p class="k">仕事の例</p><h2 id="s4">3か月後の結果</h2>  <div class="trio"><div class="box"><span class="lab">目標</span><span class="val">12時間</span><span class="unit">前回を知らない人の調べ直し・平均</span></div><div class="box"><span class="lab">結果</span><span class="val">10時間</span><span class="unit">理由が書いてあった3件の平均</span></div><div class="box fill"><span class="lab">副作用</span><span class="val">1件15分</span><span class="unit">理由を書くのにかかる時間</span></div></div>
+  <p class="small" style="margin-top:var(--s4)">説明用の架空の例です。数値や内容は仮のものです。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>仕事の例です。数字は仮の値です。</p><p>目標は、前回を知らない人が調べ直したときの時間を、平均24時間から12時間にすること。理由が書いてあった誤判定が再発した3件では、平均10時間でした。目標は達成です。</p><p>いちばん大きかった、判定の理由を探す時間が、ほとんどなくなりました。</p><p>そして副作用です。理由を書くのにかかる時間は、1件あたり15分でした。減った時間に比べて十分に小さい、と確認できました。</p><p>一方で、理由が残っていない過去の直しが再発した件は、24時間近いままです。この対策は、続けるほど効いてくる種類のものだ、ということも分かりました。</p><p>もし届いていなければ、ステップ4の要因解析に戻ります。戻ることは失敗ではなく、この型の正しい使い方です。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s5">
+<p class="k">よくある間違い</p><h2 id="s5">対策を入れたら完了、<br>良くなった件だけを数える</h2>  <div class="rows"><div class="row"><span class="mark ng">NG</span><span class="txt">理由の欄を作ったので、完了とする</span><span class="why">結果を見ていない</span></div><div class="row"><span class="mark ng">NG</span><span class="txt">速く終わった件だけを数えた</span><span class="why">都合のよい件だけ</span></div><div class="row"><span class="mark ok">OK</span><span class="txt">同じ測り方で前後を比べ、書く手間も確認した</span><span class="why">結果と副作用</span></div></div>
+  <div class="script"><h3>読み上げ原稿</h3><p>よくある間違いを2つ紹介します。</p><p>「理由の欄を作ったので、完了とする」。結果を見ていません。</p><p>「速く終わった件だけを数えた」。都合のよい件だけを見ています。</p><p>正しいのは、同じ測り方で前後を比べ、増えた手間も確認することです。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s6">
+<p class="k">自分の仕事なら？</p><h2 id="s6">自分の仕事で、<br>考えてみる。</h2><p class="fillin">目標<span class="blank">数字</span>に対し、結果は<span class="blank">数字</span>。<br><span class="blank">別の負担</span>は増えていない。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>自分の仕事に置きかえてみてください。</p><p>目標の数字に対して、結果はいくつだったか。そして、別の負担は増えていないか。</p><p>ステップ3で数字と期限を決めておいたのは、ここで迷わず判定するためです。</p></div>
+</section>
+
+<section class="slide" aria-labelledby="s7">
+<p class="k">まとめと次回</p><h2 id="s7">結果と副作用、両方を見る。</h2><p>進め方も振り返る。</p><p class="muted" style="margin-top:var(--s6)">次回 ― ステップ8　標準化・定着<br>良かったやり方を、元に戻らないようにする。</p>
+  <div class="script"><h3>読み上げ原稿</h3><p>まとめです。結果と副作用、両方を見る。進め方も振り返る。</p><p>次回は最後のステップ8、標準化・定着です。</p></div>
+</section>
+</main>
+<div id="notes" aria-live="polite"></div>
+<div class="bar-ctl" role="toolbar" aria-label="スライド操作">
+  <button type="button" class="pill" id="prev" aria-label="前のスライド">←</button>
+  <span class="count" id="count" role="status"></span>
+  <button type="button" class="pill filled" id="next" aria-label="次のスライド">→</button>
+  <button type="button" class="pill" id="toggle" aria-pressed="false">原稿</button>
+  <button type="button" class="pill count clock" id="clock" aria-label="経過時間。押すと0に戻す">0:00</button>
+  <span class="hint">← → で移動 ／ N で原稿</span>
+  <span class="spacer"></span>
+  <button type="button" class="pill opt" id="print">原稿つきで印刷</button>
+  <a class="pill opt" href="step6.html">← ステップ6</a><a class="pill opt" href="index.html">全体ガイド</a><a class="pill opt" href="step8.html">ステップ8 →</a>
+</div>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var notes = document.getElementById('notes'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var toggle = document.getElementById('toggle'), clock = document.getElementById('clock');
+  var i = 0, started = 0, LIMIT = 300;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    var sc = slides[i].querySelector('.script');
+    notes.innerHTML = sc ? sc.outerHTML : '';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  function go(d) { if (!started && d > 0) started = Date.now(); show(i + d); }
+  function setNotes(on) { document.body.classList.toggle('notes-open', on); toggle.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  toggle.addEventListener('click', function () { setNotes(!document.body.classList.contains('notes-open')); });
+  clock.addEventListener('click', function () { started = 0; tick(); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var b = e.target.closest && e.target.closest('button, a');
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !b)) { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'n' || e.key === 'N') { setNotes(!document.body.classList.contains('notes-open')); }
+  });
+  function tick() {
+    var s = started ? Math.floor((Date.now() - started) / 1000) : 0;
+    clock.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    clock.classList.toggle('over', s > LIMIT);
+  }
+  window.addEventListener('hashchange', function () { var n = (parseInt(location.hash.slice(1), 10) || 1) - 1; if (n !== i) show(n); });
+  setInterval(tick, 1000); tick();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
